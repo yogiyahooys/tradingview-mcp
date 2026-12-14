@@ -1,0 +1,83 @@
+{
+  "name": "tradingview-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for TradingView: 129 tools for market data, screeners, indicators, Pine Script, alerts, watchlists, chart layouts, ideas, portfolios and paper trading. Runs 24/7 for free on Cloudflare Workers.",
+  "main": "dist/src/stdio.js",
+  "scripts": {
+    "gen": "tsx scripts/gen-tool-list.ts",
+    "build": "npm run gen && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/node-server.ts",
+    "dev:worker": "npm run gen && wrangler dev",
+    "start": "node dist/src/node-server.js",
+    "start:stdio": "tsx src/stdio.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "tsx scripts/smoke.ts",
+    "docs": "tsx scripts/gen-tool-docs.ts",
+    "deploy": "npm run gen && wrangler deploy",
+    "check": "npm run gen && npm run typecheck && npm test && wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adhabnr-ux/TRADINGVIEW-MCP.git"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "crypto",
+    "mcp",
+    "model-context-protocol",
+    "pine-script",
+    "screener",
+    "stocks",
+    "trading",
+    "tradingview"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/adhabnr-ux/TRADINGVIEW-MCP/issues"
+  },
+  "homepage": "https://github.com/adhabnr-ux/TRADINGVIEW-MCP#readme",
+  "dependencies": {
+    "@mathieuc/tradingview": "^4.1.3",
+    "https-proxy-agent": "^7.0.6",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.1"
+  },
+  "type": "module",
+  "bin": {
+    "tradingview-mcp": "dist/src/stdio.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "cloudflare": {
+    "bindings": {
+      "MCP_SECRET": {
+        "description": "A long random password you choose (e.g. 40 random letters and digits). Your connector URL becomes https://tradingview-mcp.<your-subdomain>.workers.dev/mcp/<MCP_SECRET>. Keep it private."
+      },
+      "TV_SESSIONID": {
+        "description": "The value of the `sessionid` cookie of tradingview.com: sign in at tradingview.com, open DevTools (F12) > Application > Cookies > https://www.tradingview.com. See the [README](https://github.com/adhabnr-ux/TRADINGVIEW-MCP#connect-your-tradingview-account)."
+      },
+      "TV_SESSIONID_SIGN": {
+        "description": "The value of the `sessionid_sign` cookie of tradingview.com, next to `sessionid`."
+      },
+      "MCP_READ_ONLY": {
+        "description": "`true` hides every tool that changes your TradingView account (alerts, watchlists, orders...). Leave `false` for full access."
+      },
+      "SESSIONS": {
+        "description": "Free KV namespace that keeps a session set at runtime with tv_set_session. Created automatically."
+      }
+    }
+  }
+}

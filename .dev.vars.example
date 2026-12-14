@@ -1,0 +1,9 @@
+# Secrets the "Deploy to Cloudflare" button asks for (and `wrangler dev` reads from a .dev.vars copy).
+# Never commit real values. "none" counts as not set (public data only until you add the cookies).
+
+# Any long random string. Your connector URL will be https://<worker>.workers.dev/mcp/<MCP_SECRET>
+MCP_SECRET=
+# tradingview.com cookie "sessionid" (DevTools > Application > Cookies > https://www.tradingview.com)
+TV_SESSIONID=
+# tradingview.com cookie "sessionid_sign"
+TV_SESSIONID_SIGN=

@@ -1,0 +1,31 @@
+# Cloudflare Workers deployment (free plan: always on, no card, never billed).
+# Deploy: `npm run deploy` (or the GitHub Actions workflow). See README.md.
+name = "tradingview-mcp"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+# Buffer, zlib and friends for @mathieuc/tradingview.
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+# Workers open websockets through fetch; these Node-only packages are never used there.
+[alias]
+"ws" = "./src/worker-stubs/ws.ts"
+"https-proxy-agent" = "./src/worker-stubs/https-proxy-agent.ts"
+
+# Stores a session set at runtime with tv_set_session / tv_login. Wrangler
+# creates the namespace on the first deploy (no id needed).
+[[kv_namespaces]]
+binding = "SESSIONS"
+
+[vars]
+# Set to "true" to hide every tool that changes the TradingView account.
+MCP_READ_ONLY = "false"
+
+# Secrets (never in this file): `npx wrangler secret put <NAME>`
+#   MCP_SECRET          required: the connector URL is https://<worker>/mcp/<MCP_SECRET>
+#   TV_SESSIONID        your tradingview.com "sessionid" cookie
+#   TV_SESSIONID_SIGN   your tradingview.com "sessionid_sign" cookie
+
+[observability]
+enabled = true
